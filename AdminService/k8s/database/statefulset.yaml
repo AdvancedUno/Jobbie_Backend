@@ -25,22 +25,31 @@ spec:
             - name: MYSQL_USER
               valueFrom:
                 secretKeyRef:
-                  name: mysql-adminservice-secret
-                  key: user
+                  name: mysql-secret  # From synced Kubernetes Secret from Key Vault!!
+                  key: username
             - name: MYSQL_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: mysql-adminservice-secret
+                  name: mysql-secret
                   key: password
-            - name: MYSQL_ROOT_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: mysql-adminservice-secret
-                  key: root-password
+            # - name: MYSQL_ROOT_PASSWORD
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: mysql-adminservice-secret
+            #       key: root-password
           volumeMounts:
             - name: admin-mysql-persistent-storage
               mountPath: /var/lib/mysql
+            - name: secrets-store-inline  # CSI Volume Mount
+              mountPath: /mnt/secrets-store
+              readOnly: true
       volumes:
       - name: admin-mysql-persistent-storage
         persistentVolumeClaim:
           claimName: admin-mysql-pv-claim
+      - name: secrets-store-inline  # CSI Volume Definition
+        csi:
+          driver: secrets-store.csi.k8s.io
+          readOnly: true
+          volumeAttributes:
+            secretProviderClass: azure-kv-secrets-sync  # Must match your SecretProviderClass

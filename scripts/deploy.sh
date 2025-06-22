@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# run: ./scripts/deploy.sh
+
 kubectl apply -f AdminService/k8s/
 kubectl apply -f AdminService/k8s/database/
 kubectl apply -f AdminService/k8s/admin-api/

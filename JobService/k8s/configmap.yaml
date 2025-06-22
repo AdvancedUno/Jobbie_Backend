@@ -5,6 +5,6 @@ metadata:
   namespace: jobbie-backend
   
 data:
-  ConnectionStrings__MySqlConnection: "Server=mysql-jobservice-headless;Database=jobdb;User=user;Password=password;"
+  ConnectionStrings__MySqlConnection: "Server=mysql-jobservice-headless;Database=jobdb;User=$(MYSQL_USER);Password=$(MYSQL_PASSWORD);"
   Kafka__BootstrapServers: "kafka-headless:9092"
   Kafka__Topic: "jobs-topic"
