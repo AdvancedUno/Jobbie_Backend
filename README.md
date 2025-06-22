@@ -65,3 +65,31 @@ Note that the above command also automatically switches to the newly created bra
 - A pull request will allow others to review your code. Once reviewed, Ritika or EunHo will merge your code.
 
 - Congratulations! You contributed to Jobbie.
+
+## Running Tests Locally 
+For every language there are testing "frameworks" that help facilitate writing and running tests. For Jobbie, [xUnit](https://xunit.net/) is used. You will also have to install the Microsoft .NET software framework here: https://dotnet.microsoft.com/en-us/download. Make sure to install version 8.0, NOT 9.0. The tests only run on 8.0.
+
+TODO: Not sure how well this translates to Windows or MacOS and can't test as I only have a linux computer.
+
+Once .NET is installed you can start running the tests. Every microservice has its own suite of tests and each can be run with `dotnet test` while in the microservice's directory. For instance, on my linux machine where I have Jobbie_Backend cloned to ~/repos/Jobbie_Backend/, here is what it looks like to run the AdminService tests:
+
+```
+[apple@nixos:~]$ cd ~/repos/Jobbie_Backend/
+
+[apple@nixos:~/repos/Jobbie_Backend]$ ls
+AdminService        JobService ListingService README.md
+docker-compose.yml k8s         overlays        scripts
+
+[apple@nixos:~/repos/Jobbie_Backend]$ cd AdminService/
+
+[apple@nixos:~/repos/Jobbie_Backend/AdminService]$ dotnet test
+# ... stripped the beginning output for brevity
+
+Passed! - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 44 ms - AdminApiService.Tests.dll (net8.0)
+
+Passed! - Failed:     0, Passed:     4, Skipped:     0, Total:     4, Duration: 31 ms - AdminGrpcService.Tests.dll (net8.0)
+```
+
+xUnit also contains documentation to run tests directly in various editors: https://xunit.net/docs/getting-started/v3/cmdline
+
+Note that ListingService does not contain tests.
