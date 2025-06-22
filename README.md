@@ -39,3 +39,29 @@ Docker helps with the actual *execution* of the program like installing dependen
 
 ### Testing
 Standard software development is to write automated tests for the software you create. Mentally, there's two sets of code that are evolving in tandem. The actual source code and a set of tests making sure the source code works. Writing tests along with the source code is a disciplined approach to coding that vastly improves confidence and efficiency. As an example, lets say you majorly refactor 1000 lines of code to be faster. With proper tests in place all it takes is to run *one* test command and you have confidence your code works. Testing also increases velocity on teams of people. With Jobbie itself, tests are set up to run automatically whenever new code is added to the repo. Meaning no-one can push code that breaks already existing feature. Every service should include a suite of tests.
+
+## Contributing
+TODO: Is this the right process?
+When contributing the follow this process:
+- Fork `Jobbie_Backend` with the button on github. This creates your own copy of Jobbie, letting you go crazy and code without messing up the main repo. Make sure uncheck "copy main branch only".
+
+- Then clone your fork, so that its on your computer locally. here's how to do it from the command line (or alternatively use your choice of git ui):
+```
+git clone https://github.com/Joel-Singh/Jobbie_Backend.git
+```
+Obviously replace `Joel-Singh` with your github handle.
+
+- Once cloned on your machine, create a branch off of `dev` named with the feature you intend to create. For instance, I made the branch "creating-documentation" for this document like so:
+```
+# Make sure your working directory is Jobbie!
+git checkout -b creating-documentation dev
+```
+Note that the above command also automatically switches to the newly created branch.
+
+- Now, go wild and make commits implementing your intended feature.
+
+- Once done, navigate once more to github and create a pull request to `dev` on the original repo, `AdvancedUno/Jobbie_Backend`. Make sure to specifically select `dev` as Github will default to `main`.
+
+- A pull request will allow others to review your code. Once reviewed, Ritika or EunHo will merge your code.
+
+- Congratulations! You contributed to Jobbie.
