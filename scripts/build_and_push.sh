@@ -1,6 +1,7 @@
 #!/bin/bash
 
-# Run: ./scripts/build_and_push.sh
+# To build and push to Docker. Run: ./scripts/build_and_push.sh
+# Replace ritsth to your Docker Desktop username
 
 # Build and push JobService.Api
 docker build -t ritsth/jobserviceapi:latest -f JobService/src/JobService.Api/Dockerfile ./
