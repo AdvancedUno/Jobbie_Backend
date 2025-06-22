@@ -10,8 +10,7 @@ using JobService.Kafka.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Read connection string
-string connectionString = builder.Configuration.GetConnectionString("MySqlConnection")
-                          ?? "Server=localhost;Database=jobdb;User=root;Password=root;";
+string connectionString = builder.Configuration.GetConnectionString("MySqlConnection");
 
 // Register dependencies
 builder.Services.AddSingleton<IJobRepository>(sp => new JobRepository(connectionString));

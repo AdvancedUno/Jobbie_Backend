@@ -18,8 +18,7 @@ builder.Services.AddSwaggerGen();
 
 
 // Read connection string from appsettings.json or environment variable
-string connectionString = builder.Configuration.GetConnectionString("MySqlConnection")
-                          ?? "Server=admin_mysql_db;Database=AdminJobDB;User=Admin;Password=Admin;";
+string connectionString = builder.Configuration.GetConnectionString("MySqlConnection");
 
 // Dependency injection: Register AdminJobRepository with the connection string
 builder.Services.AddScoped<IAdminJobRepository>(serviceProvider =>
