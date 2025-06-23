@@ -69,7 +69,7 @@ Note that the above command also automatically switches to the newly created bra
 ## Running Tests Locally 
 For every language there are testing "frameworks" that help facilitate writing and running tests. For Jobbie, [xUnit](https://xunit.net/) is used. You will also have to install the Microsoft .NET software framework here: https://dotnet.microsoft.com/en-us/download. Make sure to install version 8.0, NOT 9.0. The tests only run on 8.0.
 
-TODO: Not sure how well this translates to Windows or MacOS and can't test as I only have a linux computer.
+TODO: Not sure how well this translates to ~~Windows~~ (Ben tested) or MacOS and can't test as I only have a linux computer.
 
 Once .NET is installed you can start running the tests. Every microservice has its own suite of tests and each can be run with `dotnet test` while in the microservice's directory. For instance, on my linux machine where I have Jobbie_Backend cloned to ~/repos/Jobbie_Backend/, here is what it looks like to run the AdminService tests:
 
