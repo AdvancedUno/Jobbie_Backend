@@ -2,8 +2,6 @@
 Jobbie is an online job board part of the Denison CS Summer Program. Jobbie is split into two pieces, a backend (this repo), and a frontend (TODO: add link to it here.) The frontend comprises the actual user interface, i.e the website the job board is accessed on. The frontend utilizes the backend for operations such as updating the database where jobs are stored or logging in.
 
 ## Architecture
-TODO: Get a review on whether this explanation is correct.
-
 In the same way a program is modularized into classes, functions, or what have you, the backend of Jobbie is split into microservices. Each microservice can be thought of as its own indepent program. Each microservice is contained within a folder at the root of this repository. For instance, the microservice that handles posting and readings jobs from the database is contained `./JobService`. If we take a look at the contents of `./JobService/` we see:
 ```
 src/
@@ -22,7 +20,6 @@ The top level files of every microservice are the same, here is a brief overview
 - Don't worry about `JobService.sln`, it's simply meta information used when running tests. You shouldn't ever have to modify it.
 
 ### Kubernetes and Docker
-TODO: A review of this explanation?
 The following two videos give an overview of Kubernetes and Docker:
 
 Kubernetes in 100 seconds: https://www.youtube.com/watch?v=PziYflu8cB8
@@ -41,9 +38,8 @@ Docker helps with the actual *execution* of the program like installing dependen
 Standard software development is to write automated tests for the software you create. Mentally, there's two sets of code that are evolving in tandem. The actual source code and a set of tests making sure the source code works. Writing tests along with the source code is a disciplined approach to coding that vastly improves confidence and efficiency. As an example, lets say you majorly refactor 1000 lines of code to be faster. With proper tests in place all it takes is to run *one* test command and you have confidence your code works. Testing also increases velocity on teams of people. With Jobbie itself, tests are set up to run automatically whenever new code is added to the repo. Meaning no-one can push code that breaks already existing feature. Every service should include a suite of tests.
 
 ## Contributing
-TODO: Is this the right process?
 When contributing the follow this process:
-- Fork `Jobbie_Backend` with the button on github. This creates your own copy of Jobbie, letting you go crazy and code without messing up the main repo. Make sure uncheck "copy main branch only".
+- Fork `Jobbie_Backend` with the button on github. This creates your own copy of Jobbie, letting you go crazy and code without messing up the main repo. Make sure to uncheck "copy main branch only".
 
 - Then clone your fork, so that its on your computer locally. here's how to do it from the command line (or alternatively use your choice of git ui):
 ```
